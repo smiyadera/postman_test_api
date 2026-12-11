@@ -1,0 +1,71 @@
+$kind: http-request
+description: |
+  `quantity`（絶対値）か `delta`（増減値）のどちらかを指定します。
+  `delta` で在庫がマイナスになる場合は、400エラーになります。
+url: "{{baseUrl}}/api/inventory-items/:id/quantity?u=jGbugLuxMmrjtGlY"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  - key: u
+    value: jGbugLuxMmrjtGlY
+    disabled: false
+    description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 16
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: id
+    value: "1"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "quantity": 10
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "example": 10,
+          "description": "在庫数をこの値にする"
+        },
+        "delta": {
+          "type": "integer",
+          "example": -1,
+          "description": "在庫数をこの値だけ増減する（quantity と同時に指定した場合は quantity が優先）"
+        }
+      }
+    }
+settings: {}
+examples: ./.resources/在庫数の変更（絶対値の設定、または増減）.resources/examples
+order: 1000

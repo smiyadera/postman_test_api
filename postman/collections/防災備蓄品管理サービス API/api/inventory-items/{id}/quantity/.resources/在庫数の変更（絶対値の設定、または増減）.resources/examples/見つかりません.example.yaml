@@ -1,0 +1,45 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/inventory-items/:id/quantity?u=jGbugLuxMmrjtGlY"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  queryParams:
+    - key: u
+      value: jGbugLuxMmrjtGlY
+      disabled: false
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+  pathVariables:
+    id: "1"
+  body:
+    type: json
+    content: |-
+      {
+        "quantity": 10
+      }
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "string",
+        "message": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+order: 4000

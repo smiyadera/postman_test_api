@@ -1,0 +1,14 @@
+$kind: http-request
+description: |
+  利用者ごとに発行されるカレンダー用トークンで、その利用者の賞味期限の予定を返します。
+  `calendarToken` は、`/api/calendar-feed-info` で返るURLに含まれます（利用者IDとは別の値です）。
+url: "{{baseUrl}}/api/calendar/{{calendarToken}}.ics"
+method: GET
+headers:
+  Accept: text/calendar
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/賞味期限リマインダー（iCalendar形式）.resources/examples
+order: 1000

@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/users"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "token": "jGbugLuxMmrjtGlY"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "example": "jGbugLuxMmrjtGlY",
+            "description": "16文字の利用者ID（英大文字・小文字）"
+          }
+        }
+      }
+order: 1000

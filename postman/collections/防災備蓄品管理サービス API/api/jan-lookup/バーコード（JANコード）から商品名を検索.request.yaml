@@ -1,0 +1,32 @@
+$kind: http-request
+description: |
+  サーバーが Yahoo!ショッピング 商品検索API（v3）を呼び出して、商品名と商品ページのURLを返します。
+  認証は不要です。
+url: "{{baseUrl}}/api/jan-lookup?jan=4903101580630"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: jan
+    value: "4903101580630"
+    disabled: false
+    description: 8桁、または12?13桁の数字
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "pattern": "^(\\d{8}|\\d{12,13})$"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/バーコード（JANコード）から商品名を検索.resources/examples
+order: 1000

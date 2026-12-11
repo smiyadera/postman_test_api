@@ -1,0 +1,522 @@
+openapi: 3.0.3
+info:
+  title: 防災備蓄品管理サービス API
+  version: 1.0.0
+  description: |
+    https://dsi.siesta-design.biz/ の管理画面（`?u=利用者ID`）が利用しているAPIです。
+    Postmanの「Import」から、このファイルを取り込んで使えます。
+
+    ## 認証について
+    本物のログイン認証ではなく、クエリパラメータ `u`（16文字の利用者ID）で利用者を識別します。
+    `u` を付けるAPIでは、そのIDの利用者のデータだけが読み書きされます。
+    IDを知っている人は誰でもデータを操作できるため、IDは他人に知られないよう管理してください。
+
+    ## エラー形式
+    失敗したときは、`{"error": "メッセージ", "message": "メッセージ"}` の形で返ります。
+servers:
+  - url: https://dsi.siesta-design.biz
+    description: 本番（ロリポップ）
+  - url: http://localhost:3000
+    description: 開発（Rails）
+tags:
+  - name: 動作確認
+  - name: 利用者
+  - name: 商品タイプ
+  - name: 備蓄品
+  - name: バーコード検索
+  - name: カレンダー
+paths:
+  /api/health:
+    get:
+      tags: [動作確認]
+      summary: 動作確認（DB接続の確認）
+      responses:
+        '200':
+          description: 正常
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  now: { type: string, example: '2026-12-11 10:00:00' }
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+  /api/users:
+    post:
+      tags: [利用者]
+      summary: 新規利用者の登録（利用者IDの発行）
+      description: 認証は不要です。トップページの「利用を開始する」から呼ばれます。
+      responses:
+        '201':
+          description: 発行された利用者ID
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    description: 16文字の利用者ID（英大文字・小文字）
+                    example: jGbugLuxMmrjtGlY
+
+  /api/user:
+    get:
+      tags: [利用者]
+      summary: 自分の名前と登録日時を取得
+      parameters:
+        - $ref: '#/components/parameters/UserToken'
+      responses:
+        '200':
+          description: 利用者情報（name が null のときは、画面側で「備蓄リスト(YYYY/MM/DD作成)」を表示）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserInfo'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      tags: [利用者]
+      summary: 自分の名前を変更
+      parameters:
+        - $ref: '#/components/parameters/UserToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  nullable: true
+                  maxLength: 20
+                  description: 20文字以内。空文字・nullで名前を消します。
+                  example: 自宅
+      responses:
+        '200':
+          description: 更新後の利用者情報
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserInfo'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/product-types:
+    get:
+      tags: [商品タイプ]
+      summary: 商品タイプ一覧（全利用者共通。認証不要）
+      responses:
+        '200':
+          description: 商品タイプの一覧（水・食料品・衛生用品・その他）
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductType'
+  /api/product-types/{id}:
+    get:
+      tags: [商品タイプ]
+      summary: 商品タイプ1件取得
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200':
+          description: 商品タイプ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductType'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/inventory-items:
+    get:
+      tags: [備蓄品]
+      summary: 備蓄品の一覧（検索つき）
+      parameters:
+        - $ref: '#/components/parameters/UserToken'
+        - name: product_name
+          in: query
+          description: 商品名の部分一致
+          schema: { type: string }
+        - name: product_type_id
+          in: query
+          description: 商品タイプで絞り込み
+          schema: { type: integer }
+        - name: expiration_from
+          in: query
+          description: 賞味期限の下限（YYYY-MM-DD）
+          schema: { type: string, format: date }
+        - name: expiration_to
+          in: query
+          description: 賞味期限の上限（YYYY-MM-DD）
+          schema: { type: string, format: date }
+        - name: include_deleted
+          in: query
+          description: "'true' で削除済みも含める（既定は除外）"
+          schema: { type: string, enum: ['true', 'false'] }
+      responses:
+        '200':
+          description: 備蓄品の一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/InventoryItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [備蓄品]
+      summary: 備蓄品の登録
+      parameters:
+        - $ref: '#/components/parameters/UserToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [product_type_id, product_name]
+              properties:
+                product_type_id: { type: integer, example: 1 }
+                product_name: { type: string, example: 保存水 2L }
+                quantity:
+                  type: integer
+                  minimum: 0
+                  default: 0
+                  example: 6
+                unit_amount:
+                  type: number
+                  exclusiveMinimum: true
+                  minimum: 0
+                  default: 1
+                  description: 1個あたりの内容量（水はL、食料は食、トイレは回など）
+                  example: 2
+                expiration_date:
+                  type: string
+                  format: date
+                  nullable: true
+                  example: '2028-12-31'
+                product_url:
+                  type: string
+                  nullable: true
+                  maxLength: 500
+                  description: 販売元の商品ページURL（バーコード検索で取得したもの）
+      responses:
+        '201':
+          description: 登録された備蓄品
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/inventory-items/{id}:
+    get:
+      tags: [備蓄品]
+      summary: 備蓄品1件取得（削除済みも取得可）
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/UserToken'
+      responses:
+        '200':
+          description: 備蓄品
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryItem'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [備蓄品]
+      summary: 備蓄品情報の更新（数量は変更しない）
+      description: 数量の変更は `/api/inventory-items/{id}/quantity` を使います。
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/UserToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [product_type_id, product_name, unit_amount]
+              properties:
+                product_type_id: { type: integer, example: 1 }
+                product_name: { type: string, example: 保存水 2L }
+                unit_amount:
+                  type: number
+                  exclusiveMinimum: true
+                  minimum: 0
+                  example: 2
+                expiration_date:
+                  type: string
+                  format: date
+                  nullable: true
+                  example: '2028-12-31'
+                product_url:
+                  type: string
+                  nullable: true
+                  maxLength: 500
+      responses:
+        '200':
+          description: 更新後の備蓄品
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [備蓄品]
+      summary: 備蓄品の削除（論理削除）
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/UserToken'
+      responses:
+        '204':
+          description: 削除しました（本文なし）
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: すでに削除されています
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/inventory-items/{id}/quantity:
+    put:
+      tags: [備蓄品]
+      summary: 在庫数の変更（絶対値の設定、または増減）
+      description: |
+        `quantity`（絶対値）か `delta`（増減値）のどちらかを指定します。
+        `delta` で在庫がマイナスになる場合は、400エラーになります。
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - $ref: '#/components/parameters/UserToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity:
+                  type: integer
+                  minimum: 0
+                  description: 在庫数をこの値にする
+                  example: 10
+                delta:
+                  type: integer
+                  description: 在庫数をこの値だけ増減する（quantity と同時に指定した場合は quantity が優先）
+                  example: -1
+            examples:
+              絶対値を設定:
+                value: { quantity: 10 }
+              1つ減らす:
+                value: { delta: -1 }
+      responses:
+        '200':
+          description: 更新後の備蓄品
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/jan-lookup:
+    get:
+      tags: [バーコード検索]
+      summary: バーコード（JANコード）から商品名を検索
+      description: |
+        サーバーが Yahoo!ショッピング 商品検索API（v3）を呼び出して、商品名と商品ページのURLを返します。
+        認証は不要です。
+      parameters:
+        - name: jan
+          in: query
+          required: true
+          description: 8桁、または12?13桁の数字
+          schema:
+            type: string
+            pattern: '^(\d{8}|\d{12,13})$'
+          example: '4903101580630'
+      responses:
+        '200':
+          description: 検索結果
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jan_code: { type: string, example: '4903101580630' }
+                  product_name: { type: string }
+                  product_url: { type: string, nullable: true }
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '502':
+          description: 商品検索サービスへの接続失敗、または応答が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/calendar-feed-info:
+    get:
+      tags: [カレンダー]
+      summary: カレンダー購読用URLの取得
+      parameters:
+        - $ref: '#/components/parameters/UserToken'
+      responses:
+        '200':
+          description: Googleカレンダーなどに登録するURL
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url:
+                    type: string
+                    example: https://dsi.siesta-design.biz/api/calendar/xxxxxxxxxxxxxxxxxxxxxxxx.ics
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/calendar/{calendarToken}.ics:
+    get:
+      tags: [カレンダー]
+      summary: 賞味期限リマインダー（iCalendar形式）
+      description: |
+        利用者ごとに発行されるカレンダー用トークンで、その利用者の賞味期限の予定を返します。
+        `calendarToken` は、`/api/calendar-feed-info` で返るURLに含まれます（利用者IDとは別の値です）。
+      parameters:
+        - name: calendarToken
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: iCalendar（.ics）
+          content:
+            text/calendar:
+              schema:
+                type: string
+        '404':
+          description: トークンが正しくありません
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Not Found
+
+components:
+  parameters:
+    UserToken:
+      name: u
+      in: query
+      required: true
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 16
+      example: jGbugLuxMmrjtGlY
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+      example: 1
+  schemas:
+    UserInfo:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+          example: 自宅
+        created_at:
+          type: string
+          format: date-time
+    ProductType:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        type_name: { type: string, example: 水 }
+        created_at: { type: string, format: date-time }
+    InventoryItem:
+      type: object
+      properties:
+        id: { type: integer }
+        product_type_id: { type: integer }
+        product_type_name: { type: string, example: 水 }
+        product_name: { type: string }
+        quantity: { type: integer }
+        unit_amount: { type: number, example: 2 }
+        product_url: { type: string, nullable: true }
+        expiration_date: { type: string, format: date, nullable: true }
+        deleted_at: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    Error:
+      type: object
+      properties:
+        error: { type: string }
+        message: { type: string }
+  responses:
+    BadRequest:
+      description: 入力が正しくありません
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: 利用者IDが正しくありません
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error: 利用者トークンが正しくありません
+            message: 利用者トークンが正しくありません
+    NotFound:
+      description: 見つかりません
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ServerError:
+      description: サーバーエラー
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

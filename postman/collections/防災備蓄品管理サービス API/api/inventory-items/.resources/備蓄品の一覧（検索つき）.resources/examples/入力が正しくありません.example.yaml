@@ -1,0 +1,59 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/inventory-items?u=jGbugLuxMmrjtGlY&product_name=string&product_type_id=6885&expiration_from=1982-07-18&expiration_to=1982-07-18&include_deleted=true"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: u
+      value: jGbugLuxMmrjtGlY
+      disabled: false
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+    - key: product_name
+      value: string
+      disabled: false
+      description: 商品名の部分一致
+    - key: product_type_id
+      value: "6885"
+      disabled: false
+      description: 商品タイプで絞り込み
+    - key: expiration_from
+      value: 1982-07-18
+      disabled: false
+      description: 賞味期限の下限（YYYY-MM-DD）
+    - key: expiration_to
+      value: 1982-07-18
+      disabled: false
+      description: 賞味期限の上限（YYYY-MM-DD）
+    - key: include_deleted
+      value: "true"
+      disabled: false
+      description: "'true' で削除済みも含める（既定は除外）"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "string",
+        "message": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

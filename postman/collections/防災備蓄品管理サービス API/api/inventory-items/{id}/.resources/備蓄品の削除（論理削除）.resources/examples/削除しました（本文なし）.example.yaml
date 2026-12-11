@@ -1,0 +1,21 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/inventory-items/:id?u=jGbugLuxMmrjtGlY"
+  method: DELETE
+  queryParams:
+    - key: u
+      value: jGbugLuxMmrjtGlY
+      disabled: false
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+  pathVariables:
+    id: "1"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 204
+  statusText: No Content
+  body:
+    type: text
+    content: ""
+order: 1000

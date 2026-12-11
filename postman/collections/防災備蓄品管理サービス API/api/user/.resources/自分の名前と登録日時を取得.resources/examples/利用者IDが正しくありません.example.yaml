@@ -1,0 +1,39 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/user?u=jGbugLuxMmrjtGlY"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: u
+      value: jGbugLuxMmrjtGlY
+      disabled: false
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "利用者トークンが正しくありません",
+        "message": "利用者トークンが正しくありません"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+order: 2000

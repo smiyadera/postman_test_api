@@ -1,0 +1,89 @@
+$kind: http-request
+description: 数量の変更は `/api/inventory-items/{id}/quantity` を使います。
+url: "{{baseUrl}}/api/inventory-items/:id?u=jGbugLuxMmrjtGlY"
+method: PUT
+headers:
+  Content-Type: application/json
+  Accept: application/json
+queryParams:
+  - key: u
+    value: jGbugLuxMmrjtGlY
+    disabled: false
+    description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 16
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: id
+    value: "1"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "product_type_id": 1,
+      "product_name": "保存水 2L",
+      "unit_amount": 2,
+      "expiration_date": "2028-12-31",
+      "product_url": "string"
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "product_type_id": {
+          "type": "integer",
+          "example": 1
+        },
+        "product_name": {
+          "type": "string",
+          "example": "保存水 2L"
+        },
+        "unit_amount": {
+          "type": "number",
+          "minimum": 0,
+          "example": 2
+        },
+        "expiration_date": {
+          "type": "string",
+          "example": "2028-12-31",
+          "format": "date"
+        },
+        "product_url": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "product_type_id",
+        "product_name",
+        "unit_amount"
+      ]
+    }
+settings: {}
+examples: ./.resources/備蓄品情報の更新（数量は変更しない）.resources/examples
+order: 2000

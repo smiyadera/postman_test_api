@@ -1,0 +1,49 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/inventory-items/:id?u=jGbugLuxMmrjtGlY"
+  method: PUT
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  queryParams:
+    - key: u
+      value: jGbugLuxMmrjtGlY
+      disabled: false
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+  pathVariables:
+    id: "1"
+  body:
+    type: json
+    content: |-
+      {
+        "product_type_id": 1,
+        "product_name": "保存水 2L",
+        "unit_amount": 2,
+        "expiration_date": "2028-12-31",
+        "product_url": "string"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "利用者トークンが正しくありません",
+        "message": "利用者トークンが正しくありません"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+order: 3000

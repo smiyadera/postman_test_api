@@ -1,0 +1,16 @@
+$kind: collection
+description: |
+  https://dsi.siesta-design.biz/ の管理画面（`?u=利用者ID`）が利用しているAPIです。
+  Postmanの「Import」から、このファイルを取り込んで使えます。
+
+  ## 認証について
+  本物のログイン認証ではなく、クエリパラメータ `u`（16文字の利用者ID）で利用者を識別します。
+  `u` を付けるAPIでは、そのIDの利用者のデータだけが読み書きされます。
+  IDを知っている人は誰でもデータを操作できるため、IDは他人に知られないよう管理してください。
+
+  ## エラー形式
+  失敗したときは、`{"error": "メッセージ", "message": "メッセージ"}` の形で返ります。
+variables:
+  baseUrl: https://dsi.siesta-design.biz
+  baseUrl1: http://localhost:3000
+  calendarToken: string

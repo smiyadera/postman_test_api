@@ -1,0 +1,31 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/calendar-feed-info?u=jGbugLuxMmrjtGlY"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: u
+    value: jGbugLuxMmrjtGlY
+    disabled: false
+    description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 16
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/カレンダー購読用URLの取得.resources/examples
+order: 1000

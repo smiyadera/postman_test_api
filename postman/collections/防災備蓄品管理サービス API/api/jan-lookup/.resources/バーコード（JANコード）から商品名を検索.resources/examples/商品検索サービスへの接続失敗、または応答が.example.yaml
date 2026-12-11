@@ -1,0 +1,40 @@
+$kind: http-example
+name: 商品検索サービスへの接続失敗、または応答が不正
+request:
+  url: "{{baseUrl}}/api/jan-lookup?jan=4903101580630"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: jan
+      value: "4903101580630"
+      disabled: false
+      description: 8桁、または12?13桁の数字
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 502
+  statusText: Bad Gateway
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "string",
+        "message": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+order: 4000

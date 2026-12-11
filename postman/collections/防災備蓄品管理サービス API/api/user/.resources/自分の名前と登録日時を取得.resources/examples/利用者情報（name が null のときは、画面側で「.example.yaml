@@ -1,0 +1,42 @@
+$kind: http-example
+name: 利用者情報（name が null のときは、画面側で「備蓄リスト(YYYY/MM/DD作成)」を表示）
+request:
+  url: "{{baseUrl}}/api/user?u=jGbugLuxMmrjtGlY"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: u
+      value: jGbugLuxMmrjtGlY
+      disabled: false
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "name": "自宅",
+        "created_at": "2000-03-07T16:08:14.727Z"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "自宅"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+order: 1000

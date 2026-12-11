@@ -1,0 +1,48 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/inventory-items/:id?u=jGbugLuxMmrjtGlY"
+method: DELETE
+headers:
+  Accept: application/json
+queryParams:
+  - key: u
+    value: jGbugLuxMmrjtGlY
+    disabled: false
+    description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 16
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: id
+    value: "1"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/備蓄品の削除（論理削除）.resources/examples
+order: 3000

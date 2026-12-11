@@ -1,0 +1,90 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/inventory-items?u=jGbugLuxMmrjtGlY"
+  method: POST
+  headers:
+    Content-Type: application/json
+    Accept: application/json
+  queryParams:
+    - key: u
+      value: jGbugLuxMmrjtGlY
+      disabled: false
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+  body:
+    type: json
+    content: |-
+      {
+        "product_type_id": 1,
+        "product_name": "保存水 2L",
+        "quantity": 6,
+        "unit_amount": 2,
+        "expiration_date": "2028-12-31",
+        "product_url": "string"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 6360,
+        "product_type_id": 199,
+        "product_type_name": "水",
+        "product_name": "string",
+        "quantity": 8531,
+        "unit_amount": 2,
+        "product_url": "string",
+        "expiration_date": "1998-04-20",
+        "deleted_at": "1990-09-16T06:09:15.753Z",
+        "created_at": "1966-07-17T20:40:02.621Z",
+        "updated_at": "1993-01-24T16:37:10.240Z"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "product_type_id": {
+            "type": "integer"
+          },
+          "product_type_name": {
+            "type": "string",
+            "example": "水"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "unit_amount": {
+            "type": "number",
+            "example": 2
+          },
+          "product_url": {
+            "type": "string"
+          },
+          "expiration_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+order: 1000

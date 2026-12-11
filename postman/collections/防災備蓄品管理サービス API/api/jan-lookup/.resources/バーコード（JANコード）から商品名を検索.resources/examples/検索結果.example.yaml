@@ -1,0 +1,44 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/jan-lookup?jan=4903101580630"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: jan
+      value: "4903101580630"
+      disabled: false
+      description: 8桁、または12?13桁の数字
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "jan_code": "4903101580630",
+        "product_name": "string",
+        "product_url": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "jan_code": {
+            "type": "string",
+            "example": "4903101580630"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "product_url": {
+            "type": "string"
+          }
+        }
+      }
+order: 1000

@@ -1,0 +1,12 @@
+$kind: http-request
+description: 認証は不要です。トップページの「利用を開始する」から呼ばれます。
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/新規利用者の登録（利用者IDの発行）.resources/examples
+order: 1000

@@ -1,0 +1,36 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/calendar-feed-info?u=jGbugLuxMmrjtGlY"
+  method: GET
+  headers:
+    Accept: application/json
+  queryParams:
+    - key: u
+      value: jGbugLuxMmrjtGlY
+      disabled: false
+      description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "url": "https://dsi.siesta-design.biz/api/calendar/xxxxxxxxxxxxxxxxxxxxxxxx.ics"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "https://dsi.siesta-design.biz/api/calendar/xxxxxxxxxxxxxxxxxxxxxxxx.ics"
+          }
+        }
+      }
+order: 1000

@@ -1,0 +1,48 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/inventory-items/:id?u=jGbugLuxMmrjtGlY"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: u
+    value: jGbugLuxMmrjtGlY
+    disabled: false
+    description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 16
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+pathVariables:
+  - key: id
+    value: "1"
+    disabled: false
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/備蓄品1件取得（削除済みも取得可）.resources/examples
+order: 1000

@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: be5bc081-0a79-4d18-8eba-95fc21507dcd
+
+localResources:
+  specs:
+    - ../postman/specs/防災備蓄品管理サービス API/openapi.yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/防災備蓄品管理サービス API/openapi.yaml: 防災備蓄品管理サービス API

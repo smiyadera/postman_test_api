@@ -1,0 +1,23 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/calendar/{{calendarToken}}.ics"
+  method: GET
+  headers:
+    Accept: text/plain
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 404
+  statusText: Not Found
+  headers:
+    Content-Type: text/plain
+  body:
+    type: text
+    content: Not Found
+    $type: |-
+      {
+        "type": "string",
+        "example": "Not Found"
+      }
+order: 2000

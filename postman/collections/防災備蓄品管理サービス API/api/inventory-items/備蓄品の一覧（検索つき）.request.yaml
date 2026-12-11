@@ -1,0 +1,86 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/api/inventory-items?u=jGbugLuxMmrjtGlY&product_name=string&product_type_id=6885&expiration_from=1982-07-18&expiration_to=1982-07-18&include_deleted=true"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  - key: u
+    value: jGbugLuxMmrjtGlY
+    disabled: false
+    description: 利用者ID（16文字）。管理画面のURLの `?u=` の値です。
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 16
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+  - key: product_name
+    value: string
+    disabled: false
+    description: 商品名の部分一致
+    $type: string
+  - key: product_type_id
+    value: "6885"
+    disabled: false
+    description: 商品タイプで絞り込み
+    $type: integer
+  - key: expiration_from
+    value: 1982-07-18
+    disabled: false
+    description: 賞味期限の下限（YYYY-MM-DD）
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+  - key: expiration_to
+    value: 1982-07-18
+    disabled: false
+    description: 賞味期限の上限（YYYY-MM-DD）
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+  - key: include_deleted
+    value: "true"
+    disabled: false
+    description: "'true' で削除済みも含める（既定は除外）"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "enum": [
+              "true",
+              "false"
+            ]
+          }
+        }
+      }
+body:
+  type: text
+  content: ""
+settings: {}
+examples: ./.resources/備蓄品の一覧（検索つき）.resources/examples
+order: 1000
